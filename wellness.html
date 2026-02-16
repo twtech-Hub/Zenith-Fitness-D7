@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness & Spa | Zenith Wellness Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zenith: {
+                            deep: '#0F172A',
+                            mint: '#10B981',
+                            gold: '#F59E0B',
+                            slate: '#64748B',
+                            soft: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+        .tab-btn.active { color: #10B981; border-bottom: 2px solid #10B981; }
+        .recovery-content { display: none; }
+        .recovery-content.active { display: block; animation: fadeIn 0.6s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="font-sans text-zenith-deep bg-white overflow-x-hidden">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-white flex items-center justify-center transition-opacity duration-700">
+        <div class="flex flex-col items-center">
+            <div class="w-12 h-12 border-2 border-zenith-mint border-t-transparent rounded-full animate-spin"></div>
+            <p class="mt-4 text-[10px] font-bold tracking-[0.3em] uppercase text-zenith-slate">Entering Zen State</p>
+        </div>
+    </div>
+
+    <div class="bg-zenith-deep text-white text-[11px] py-2 px-6 hidden md:flex justify-between items-center uppercase tracking-widest">
+        <div class="flex gap-6">
+            <span><i class="fa-solid fa-wind text-zenith-mint mr-2"></i> Purified Air Environment</span>
+            <span><i class="fa-solid fa-clock text-zenith-mint mr-2"></i> Spa Hours: 8 AM - 10 PM</span>
+        </div>
+        <div class="flex gap-4">
+            <a href="#" class="hover:text-zenith-mint">CORPORATE WELLNESS</a>
+            <a href="contact.html" class="hover:text-zenith-mint">LOCATIONS</a>
+        </div>
+    </div>
+
+    <nav id="main-nav" class="sticky top-0 z-50 glass-nav border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold text-zenith-deep tracking-tighter flex items-center">
+                <span class="bg-zenith-mint text-white w-8 h-8 rounded-lg flex items-center justify-center mr-2">Z</span>
+                ZENITH<span class="text-zenith-mint">.</span>
+            </a>
+            
+            <ul class="hidden lg:flex gap-8 font-semibold text-sm text-zenith-deep tracking-wide">
+                <li><a href="index.html" class="hover:text-zenith-mint transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-zenith-mint transition-colors">OUR STORY</a></li>
+                <li><a href="fitness.html" class="hover:text-zenith-mint transition-colors">FITNESS</a></li>
+                <li><a href="wellness.html" class="text-zenith-mint border-b-2 border-zenith-mint pb-1">WELLNESS</a></li>
+                <li><a href="pricing.html" class="hover:text-zenith-mint transition-colors">PRICING</a></li>
+                <li><a href="schedule.html" class="hover:text-zenith-mint transition-colors">GRID</a></li>
+                <li><a href="tools.html" class="hover:text-zenith-mint transition-colors">ANALYTICS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-zenith-deep text-white px-6 py-2.5 rounded-full font-bold text-xs hover:bg-zenith-mint transition-all">RESERVE A SPA</a>
+                <button id="mobile-toggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] flex flex-col p-10 transform translate-x-full transition-transform duration-500">
+        <button id="close-menu" class="self-end text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex flex-col gap-6 mt-10 text-2xl font-bold">
+            <a href="index.html">HOME</a>
+            <a href="about.html">OUR STORY</a>
+            <a href="fitness.html">FITNESS</a>
+            <a href="wellness.html" class="text-zenith-mint">WELLNESS</a>
+            <a href="pricing.html">PRICING</a>
+            <a href="schedule.html">SCHEDULE</a>
+            <a href="contact.html">CONNECT</a>
+        </div>
+    </div>
+
+    <header class="relative h-[70vh] bg-zenith-deep flex items-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover opacity-40 grayscale">
+        <div class="absolute inset-0 bg-gradient-to-t from-zenith-deep via-transparent to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <span class="text-zenith-mint font-bold uppercase tracking-[0.4em] text-xs mb-4 block">The Recovery Protocol</span>
+            <h1 class="text-5xl md:text-8xl font-black text-white leading-none mb-6">RESTORE. <br> <span class="text-zenith-mint italic font-light lowercase">Everything.</span></h1>
+            <p class="text-white/60 text-lg max-w-xl mx-auto leading-relaxed">Systemic recovery is not a luxury; it is the absolute foundation of human performance. Enter the Zenith Zen Zone.</p>
+        </div>
+    </header>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-extrabold mb-8">Hard training requires <span class="text-zenith-mint italic">Hard Recovery.</span></h2>
+            <p class="text-zenith-slate text-lg leading-relaxed italic">"In the heart of Dhaka's concrete jungle, we've engineered a clinical escape. From inflammation reduction to parasympathetic nervous system activation, every service is data-backed."</p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-zenith-soft overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1591343395082-e120087024b4?q=80&w=600" class="rounded-3xl shadow-lg mt-12">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=600" class="rounded-3xl shadow-lg">
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-4xl font-black mb-6 uppercase">The Zen <span class="text-zenith-mint">Zone.</span></h2>
+                <p class="text-zenith-slate mb-8 leading-relaxed text-lg">A 5,000 sq ft dedicated recovery wing. Silence is mandatory. Purity is ensured. We utilize medical-grade H13 HEPA filters to maintain an air quality index (AQI) below 10 at all times.</p>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-zenith-mint shadow-sm"><i class="fa-solid fa-droplet"></i></div>
+                        <div>
+                            <h4 class="font-bold">Humidity Control</h4>
+                            <p class="text-xs text-zenith-slate">Optimized at 45% to maximize respiratory comfort.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-zenith-mint shadow-sm"><i class="fa-solid fa-volume-xmark"></i></div>
+                        <div>
+                            <h4 class="font-bold">Acoustic Sealing</h4>
+                            <p class="text-xs text-zenith-slate">Double-pane isolated studios for total soundproofing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4">RECOVERY <span class="text-zenith-mint italic uppercase">Technology.</span></h2>
+                <p class="text-zenith-slate">Select a protocol to view clinical specifications.</p>
+            </div>
+
+            <div class="flex justify-center border-b border-gray-100 mb-12 overflow-x-auto no-scrollbar">
+                <div class="flex gap-12 min-w-max">
+                    <button onclick="switchRecovery('sauna')" id="tab-sauna" class="tab-btn active pb-4 font-bold text-sm tracking-widest uppercase transition-all">Infrared Sauna</button>
+                    <button onclick="switchRecovery('steam')" id="tab-steam" class="tab-btn pb-4 font-bold text-sm tracking-widest uppercase transition-all">Eucalyptus Steam</button>
+                    <button onclick="switchRecovery('ice')" id="tab-ice" class="tab-btn pb-4 font-bold text-sm tracking-widest uppercase transition-all">Cryo-Plunge</button>
+                </div>
+            </div>
+
+            <div id="sauna" class="recovery-content active">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=800" class="rounded-[2rem] shadow-2xl">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Cellular Regeneration</h3>
+                        <p class="text-zenith-slate leading-relaxed mb-6">Our Full-Spectrum Infrared Saunas penetrate 3 inches deep into muscle tissue, increasing core temperature to promote detoxification and muscle repair at a cellular level.</p>
+                        <div class="bg-zenith-soft p-6 rounded-2xl border border-gray-100">
+                            <p class="text-zenith-mint font-bold text-xs uppercase mb-2 tracking-widest">Clinical Stat</p>
+                            <p class="text-2xl font-black italic">65°C Operating Temp</p>
+                            <p class="text-xs text-zenith-slate mt-2">Optimal for sweat-gland stimulation without excessive heat stress.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="steam" class="recovery-content">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800" class="rounded-[2rem] shadow-2xl">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Respiratory Uplift</h3>
+                        <p class="text-zenith-slate leading-relaxed mb-6">Infused with pharmaceutical-grade eucalyptus oils, our steam rooms clear the nasal passages—essential for the Dhaka environment—and deeply hydrate the skin.</p>
+                        <div class="bg-zenith-soft p-6 rounded-2xl border border-gray-100">
+                            <p class="text-zenith-mint font-bold text-xs uppercase mb-2 tracking-widest">Clinical Stat</p>
+                            <p class="text-2xl font-black italic">100% Humidity Lock</p>
+                            <p class="text-xs text-zenith-slate mt-2">Promotes deep lung expansion and lymphatic drainage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ice" class="recovery-content">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800" class="rounded-[2rem] shadow-2xl">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Cryo-Shock Protocol</h3>
+                        <p class="text-zenith-slate leading-relaxed mb-6">Accelerate metabolic rate and shut down systemic inflammation. Our automated cold-plunge pools are filtered every 4 minutes using UV-Ozone technology.</p>
+                        <div class="bg-zenith-soft p-6 rounded-2xl border border-gray-100">
+                            <p class="text-zenith-mint font-bold text-xs uppercase mb-2 tracking-widest">Clinical Stat</p>
+                            <p class="text-2xl font-black italic">4°C Water Temp</p>
+                            <p class="text-xs text-zenith-slate mt-2">Triggering Norepinephrine release for instant mental clarity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-zenith-deep text-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl font-black mb-8 leading-tight">FIX THE <span class="text-zenith-mint">ROOT CAUSE.</span></h2>
+                <p class="text-white/60 mb-10 leading-relaxed text-lg">Don't just mask the pain. Our clinical physiotherapy lab is led by Dr. Samira Khan, providing advanced dry needling, percussion therapy, and gait analysis for runners.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                        <i class="fa-solid fa-stethoscope text-zenith-mint text-xl mb-4"></i>
+                        <h4 class="font-bold">Posture Correction</h4>
+                        <p class="text-xs text-white/40 mt-2">Essential for Dhaka's corporate professional desk-bound workforce.</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                        <i class="fa-solid fa-crutch text-zenith-mint text-xl mb-4"></i>
+                        <h4 class="font-bold">Post-Surgery Rehab</h4>
+                        <p class="text-xs text-white/40 mt-2">Personalized protocols for ACL and meniscus recovery.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800" class="rounded-[3rem] shadow-2xl border-8 border-white/5">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4 uppercase">Wellness <span class="text-zenith-mint italic">Menu.</span></h2>
+                <p class="text-zenith-slate">Available to members and non-members through Zenith Guest Passes.</p>
+            </div>
+            <div class="overflow-x-auto shadow-2xl shadow-gray-200/50 rounded-3xl">
+                <table class="w-full text-left border-collapse bg-white">
+                    <thead>
+                        <tr class="bg-zenith-soft font-bold text-[11px] uppercase tracking-[0.2em] text-zenith-slate">
+                            <th class="p-8">Regimen Name</th>
+                            <th class="p-8">Target Metric</th>
+                            <th class="p-8 text-right">Standard Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm font-medium">
+                        <tr class="border-b border-gray-50 hover:bg-zenith-soft/50 transition-colors">
+                            <td class="p-8 font-bold">Zenith Sports Massage</td>
+                            <td class="p-8">Myofascial Release</td>
+                            <td class="p-8 text-right font-bold text-zenith-mint">৳3,500 / hr</td>
+                        </tr>
+                        <tr class="border-b border-gray-50 hover:bg-zenith-soft/50 transition-colors">
+                            <td class="p-8 font-bold">Infrared Protocol (Sauna)</td>
+                            <td class="p-8">Detoxification</td>
+                            <td class="p-8 text-right font-bold text-zenith-mint">৳1,500 / hr</td>
+                        </tr>
+                        <tr class="border-b border-gray-50 hover:bg-zenith-soft/50 transition-colors">
+                            <td class="p-8 font-bold">Clinical Physio Eval</td>
+                            <td class="p-8">Bio-Mechanical Fix</td>
+                            <td class="p-8 text-right font-bold text-zenith-mint">৳2,000 / initial</td>
+                        </tr>
+                        <tr class="hover:bg-zenith-soft/50 transition-colors">
+                            <td class="p-8 font-bold">Oxygen Bar + IV Drip</td>
+                            <td class="p-8">Hormonal Balance</td>
+                            <td class="p-8 text-right font-bold text-zenith-mint">৳5,500 / set</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-zenith-soft relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-black mb-12 uppercase tracking-tighter">RESERVE YOUR <span class="text-zenith-mint italic">SANCTUARY.</span></h2>
+            <form id="wellness-form" class="bg-white p-10 md:p-16 rounded-[3rem] shadow-xl text-left grid md:grid-cols-2 gap-8 relative z-10">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-2">Service Required</label>
+                        <select required class="w-full bg-zenith-soft border-0 p-4 rounded-xl outline-none focus:ring-2 focus:ring-zenith-mint transition">
+                            <option value="">Choose Procedure</option>
+                            <option>Clinical Physiotherapy</option>
+                            <option>Hydrotherapy Suite</option>
+                            <option>Zenith Sports Massage</option>
+                            <option>Holistic Nutrition Eval</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-2">Full Name</label>
+                        <input type="text" required class="w-full bg-zenith-soft border-0 p-4 rounded-xl outline-none focus:ring-2 focus:ring-zenith-mint transition" placeholder="John Doe">
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-2">Communication (Phone)</label>
+                        <input type="tel" required class="w-full bg-zenith-soft border-0 p-4 rounded-xl outline-none focus:ring-2 focus:ring-zenith-mint transition" placeholder="017XXXXXXXX">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-2">Preferred Timeline</label>
+                        <input type="date" required class="w-full bg-zenith-soft border-0 p-4 rounded-xl outline-none focus:ring-2 focus:ring-zenith-mint transition">
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full bg-zenith-mint text-white py-5 rounded-2xl font-bold text-lg hover:bg-zenith-deep shadow-lg transition-all">INITIALIZE BOOKING</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-zenith-deep text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="text-2xl font-extrabold tracking-tighter mb-6 block">ZENITH<span class="text-zenith-mint">.</span></a>
+                <p class="text-white/50 text-sm leading-relaxed mb-6">The gold standard of holistic fitness in Bangladesh. Integrating advanced biomechanics with clinical wellness.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-zenith-mint transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-zenith-mint transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Navigation</h4>
+                <ul class="space-y-4 text-white/60 text-sm font-semibold">
+                    <li><a href="about.html" class="hover:text-white transition">The Philosophy</a></li>
+                    <li><a href="fitness.html" class="hover:text-white transition">Fitness Modules</a></li>
+                    <li><a href="wellness.html" class="text-white">Zen Zone & Spa</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Membership Tiers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Support</h4>
+                <ul class="space-y-4 text-white/60 text-sm font-semibold">
+                    <li><a href="schedule.html" class="hover:text-white transition">Timetable</a></li>
+                    <li><a href="tools.html" class="hover:text-white transition">Analytics</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Hours</h4>
+                <p class="text-white/60 text-sm leading-relaxed font-semibold">
+                    Saturday - Thursday: 6 AM - 11 PM<br>
+                    Friday: 8 AM - 10 PM<br><br>
+                    <span class="text-white">link@zenithwellness.bd</span>
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-white/30 text-[10px] font-bold uppercase tracking-[0.3em]">&copy; 2026 ZENITH WELLNESS HUB BD.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-10 right-10 bg-zenith-deep text-white px-8 py-4 rounded-2xl shadow-2xl border border-zenith-mint transform translate-y-20 opacity-0 transition-all duration-500 z-[200]">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-envelope-circle-check text-zenith-mint text-2xl"></i>
+            <div>
+                <p class="font-bold text-sm">RESERVATION LOGGED</p>
+                <p class="text-xs text-white/60">Our wellness coordinator will call to confirm.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => document.getElementById('preloader').style.display = 'none', 700);
+            }, 800);
+        });
+
+        // 2. Tab Switcher
+        function switchRecovery(id) {
+            document.querySelectorAll('.recovery-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(id).classList.add('active');
+            document.getElementById('tab-' + id).classList.add('active');
+        }
+
+        // 3. Form Submission
+        document.getElementById('wellness-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                this.reset();
+            }, 4000);
+        });
+
+        // 4. Mobile Menu
+        document.getElementById('mobile-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.remove('translate-x-full');
+        });
+        document.getElementById('close-menu').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('translate-x-full');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Wellness Hub | Premium Fitness Dhaka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zenith: {
+                            deep: '#0F172A',
+                            mint: '#10B981',
+                            gold: '#F59E0B',
+                            slate: '#64748B',
+                            soft: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+        .hero-gradient { background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4)); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans text-zenith-deep bg-white overflow-x-hidden">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-zenith-deep flex items-center justify-center transition-opacity duration-700">
+        <div class="flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-zenith-mint border-t-transparent rounded-full animate-spin"></div>
+            <h2 class="text-white mt-4 font-bold tracking-widest text-xl uppercase">Zenith Wellness</h2>
+        </div>
+    </div>
+
+    <div class="bg-zenith-deep text-white text-[11px] py-2 px-6 hidden md:flex justify-between items-center border-b border-white/10 uppercase tracking-widest">
+        <div class="flex gap-6">
+            <span><i class="fa-solid fa-location-dot text-zenith-mint mr-2"></i> Dhanmondi • Uttara • Gulshan</span>
+            <span><i class="fa-solid fa-phone text-zenith-mint mr-2"></i> +880 1700 000 000</span>
+        </div>
+        <div class="flex gap-4">
+            <a href="#" class="hover:text-zenith-mint"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-zenith-mint"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-zenith-mint">ENLIST AS MEMBER</a>
+        </div>
+    </div>
+
+    <nav id="main-nav" class="sticky top-0 z-50 glass-nav border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold text-zenith-deep tracking-tighter flex items-center">
+                <span class="bg-zenith-mint text-white w-8 h-8 rounded-lg flex items-center justify-center mr-2">Z</span>
+                ZENITH<span class="text-zenith-mint">.</span>
+            </a>
+            
+            <ul class="hidden lg:flex gap-8 font-semibold text-sm text-zenith-deep tracking-wide">
+                <li><a href="index.html" class="text-zenith-mint border-b-2 border-zenith-mint pb-1">HOME</a></li>
+                <li><a href="about.html" class="hover:text-zenith-mint transition-colors">OUR STORY</a></li>
+                <li><a href="fitness.html" class="hover:text-zenith-mint transition-colors">FITNESS</a></li>
+                <li><a href="wellness.html" class="hover:text-zenith-mint transition-colors">WELLNESS</a></li>
+                <li><a href="pricing.html" class="hover:text-zenith-mint transition-colors">PRICING</a></li>
+                <li><a href="schedule.html" class="hover:text-zenith-mint transition-colors">GRID</a></li>
+                <li><a href="tools.html" class="hover:text-zenith-mint transition-colors">ANALYTICS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-zenith-deep text-white px-6 py-2.5 rounded-full font-bold text-xs hover:bg-zenith-mint transition-all shadow-lg shadow-mint-500/20">
+                    BOOK A TOUR
+                </a>
+                <button id="mobile-toggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] flex flex-col p-10 transform translate-x-full transition-transform duration-500">
+        <button id="close-menu" class="self-end text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex flex-col gap-6 mt-10 text-2xl font-bold">
+            <a href="index.html">HOME</a>
+            <a href="about.html">OUR STORY</a>
+            <a href="fitness.html">FITNESS</a>
+            <a href="wellness.html">WELLNESS</a>
+            <a href="pricing.html">PRICING</a>
+            <a href="schedule.html">SCHEDULE</a>
+            <a href="contact.html" class="text-zenith-mint">CONNECT</a>
+        </div>
+    </div>
+
+    <header class="relative h-[85vh] overflow-hidden bg-zenith-deep">
+        <div id="hero-slider" class="h-full w-full">
+            <div class="absolute inset-0 transition-opacity duration-1000 active">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070" class="w-full h-full object-cover grayscale opacity-50">
+                <div class="absolute inset-0 hero-gradient flex items-center px-10 md:px-24">
+                    <div class="max-w-3xl">
+                        <span class="text-zenith-mint font-bold tracking-[0.4em] mb-4 block animate-bounce">DHAKA'S ELITE HUB</span>
+                        <h1 class="text-5xl md:text-8xl font-black text-white leading-none mb-6">EVOLVE BEYOND <br> <span class="text-zenith-mint">LIMITS.</span></h1>
+                        <p class="text-white/70 text-lg mb-8 max-w-lg">A holistic sanctuary combining high-performance lifting with deep therapeutic recovery. Personalized for the modern Bangladeshi lifestyle.</p>
+                        <div class="flex gap-4">
+                            <a href="pricing.html" class="bg-zenith-mint text-white px-10 py-4 rounded-full font-bold text-sm hover:scale-105 transition-transform">EXPLORE PLANS</a>
+                            <a href="fitness.html" class="border border-white text-white px-10 py-4 rounded-full font-bold text-sm hover:bg-white hover:text-zenith-deep transition-all">VIEW PROGRAMS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div class="text-center group">
+                <div class="w-16 h-16 bg-zenith-soft rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-zenith-mint transition-colors">
+                    <i class="fa-solid fa-dna text-3xl text-zenith-mint group-hover:text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Bio-Tracked Training</h3>
+                <p class="text-zenith-slate text-sm leading-relaxed">Every workout is monitored with live heart-rate telemetry and monthly InBody biometric scanning.</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-16 h-16 bg-zenith-soft rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-zenith-mint transition-colors">
+                    <i class="fa-solid fa-leaf text-3xl text-zenith-mint group-hover:text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Holistic Recovery</h3>
+                <p class="text-zenith-slate text-sm leading-relaxed">Access premium steam rooms, infrared saunas, and cold plunge pools in our dedicated Zen Zone.</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-16 h-16 bg-zenith-soft rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-zenith-mint transition-colors">
+                    <i class="fa-solid fa-bowl-food text-3xl text-zenith-mint group-hover:text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Precision Nutrition</h3>
+                <p class="text-zenith-slate text-sm leading-relaxed">Custom meal plans adapted for the local palate, hit your protein goals with delicious deshi-fusion recipes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-zenith-soft">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-extrabold mb-4">WHAT IS YOUR <span class="text-zenith-mint uppercase italic">Motive?</span></h2>
+            <p class="text-zenith-slate mb-12">Select your objective to see how Zenith engineers your results.</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="switchTab('fat')" id="tab-fat" class="tab-btn active px-8 py-3 bg-white border border-gray-200 rounded-full font-bold text-sm hover:border-zenith-mint transition-all">FAT LOSS</button>
+                <button onclick="switchTab('muscle')" id="tab-muscle" class="tab-btn px-8 py-3 bg-white border border-gray-200 rounded-full font-bold text-sm hover:border-zenith-mint transition-all">MUSCLE GAIN</button>
+                <button onclick="switchTab('peace')" id="tab-peace" class="tab-btn px-8 py-3 bg-white border border-gray-200 rounded-full font-bold text-sm hover:border-zenith-mint transition-all">MENTAL PEACE</button>
+            </div>
+
+            <div id="fat" class="tab-content active bg-white p-10 rounded-3xl shadow-xl shadow-gray-200/50 flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2 text-left">
+                    <h3 class="text-3xl font-bold mb-4">Metabolic Incineration</h3>
+                    <p class="text-zenith-slate mb-6">Our fat loss protocol combines high-intensity interval training with metabolic weight lifting. Expect to burn 800+ calories per session.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Cardio-Boxing Circuits</li>
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Fasted Morning Batches</li>
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Low GI Meal Templates</li>
+                    </ul>
+                    <a href="fitness.html" class="text-zenith-mint font-bold border-b-2 border-zenith-mint pb-1">View Conditioning Programs</a>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=600" class="rounded-2xl shadow-lg">
+                </div>
+            </div>
+
+            <div id="muscle" class="tab-content bg-white p-10 rounded-3xl shadow-xl flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2 text-left">
+                    <h3 class="text-3xl font-bold mb-4">Hypertrophy Engineering</h3>
+                    <p class="text-zenith-slate mb-6">Focus on progressive overload using premium Eleiko and Hammer Strength equipment. Science-based lifting for maximum growth.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Structural Balance Assessment</li>
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Heavy Iron Zone Access</li>
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> High Protein Nutrition Plans</li>
+                    </ul>
+                    <a href="fitness.html" class="text-zenith-mint font-bold border-b-2 border-zenith-mint pb-1">Explore Strength Labs</a>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600" class="rounded-2xl shadow-lg">
+                </div>
+            </div>
+
+            <div id="peace" class="tab-content bg-white p-10 rounded-3xl shadow-xl flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2 text-left">
+                    <h3 class="text-3xl font-bold mb-4">The Zen Protocol</h3>
+                    <p class="text-zenith-slate mb-6">Escape the Dhaka noise. Our wellness regimens focus on flexibility, breathwork, and systemic nervous system recovery.</p>
+                    <ul class="space-y-3 mb-8">
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Aerial & Hatha Yoga</li>
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Sound Bath Meditation</li>
+                        <li><i class="fa-solid fa-circle-check text-zenith-mint mr-2"></i> Guided Cold Plunge Sessions</li>
+                    </ul>
+                    <a href="wellness.html" class="text-zenith-mint font-bold border-b-2 border-zenith-mint pb-1">Discover Wellness Services</a>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=600" class="rounded-2xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-zenith-deep text-white">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <h3 class="text-2xl font-bold flex items-center">
+                    <span class="relative flex h-3 w-3 mr-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-zenith-mint opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-zenith-mint"></span>
+                    </span>
+                    Live Facility Load
+                </h3>
+                <p class="text-white/50 text-sm mt-1">Plan your arrival to avoid peak traffic.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full md:w-auto">
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl text-center">
+                    <p class="text-[10px] text-zenith-mint font-bold tracking-widest uppercase">Dhanmondi</p>
+                    <p class="text-3xl font-data mt-1" id="cap-dhanmondi">42%</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl text-center">
+                    <p class="text-[10px] text-zenith-mint font-bold tracking-widest uppercase">Uttara</p>
+                    <p class="text-3xl font-data mt-1" id="cap-uttara">68%</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl text-center">
+                    <p class="text-[10px] text-zenith-mint font-bold tracking-widest uppercase">Gulshan</p>
+                    <p class="text-3xl font-data mt-1" id="cap-gulshan">25%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-white relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-zenith-mint/5 rounded-full blur-[100px]"></div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-5xl font-black mb-6 tracking-tight">START YOUR <span class="text-zenith-mint">TRANSFORMATION.</span></h2>
+                <p class="text-zenith-slate text-lg mb-8 leading-relaxed">Book a complimentary 1-on-1 fitness assessment and facility tour at any of our Dhaka hubs. Our architects are ready for you.</p>
+                <div class="flex items-center gap-6 p-6 bg-zenith-soft rounded-2xl border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=200" class="w-16 h-16 rounded-full object-cover">
+                    <div>
+                        <p class="font-bold text-zenith-deep uppercase tracking-widest text-xs">Consultation Lead</p>
+                        <p class="text-lg font-bold">Coach Arian Rahman</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl shadow-gray-200 border border-gray-100 relative z-10">
+                <form id="home-enroll" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <input type="text" placeholder="Full Name" required class="bg-zenith-soft border-0 p-4 rounded-xl focus:ring-2 focus:ring-zenith-mint outline-none transition">
+                        <input type="tel" placeholder="Phone 01X" required class="bg-zenith-soft border-0 p-4 rounded-xl focus:ring-2 focus:ring-zenith-mint outline-none transition">
+                    </div>
+                    <select required class="w-full bg-zenith-soft border-0 p-4 rounded-xl focus:ring-2 focus:ring-zenith-mint outline-none transition text-zenith-slate">
+                        <option value="">Preferred Branch</option>
+                        <option>Dhanmondi 27</option>
+                        <option>Uttara Sector 11</option>
+                        <option>Gulshan 2</option>
+                    </select>
+                    <textarea rows="4" placeholder="Briefly describe your fitness goals..." class="w-full bg-zenith-soft border-0 p-4 rounded-xl focus:ring-2 focus:ring-zenith-mint outline-none transition"></textarea>
+                    <button type="submit" class="w-full bg-zenith-mint text-white py-4 rounded-xl font-bold text-lg hover:bg-zenith-deep hover:shadow-xl transition-all">INITIALIZE MEMBERSHIP</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-zenith-deep text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="text-2xl font-extrabold tracking-tighter mb-6 block">ZENITH<span class="text-zenith-mint">.</span></a>
+                <p class="text-white/50 text-sm leading-relaxed mb-6">Redefining health in Bangladesh through a holistic blend of high-end technology and ancient wellness traditions.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-zenith-mint transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-zenith-mint transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Navigation</h4>
+                <ul class="space-y-4 text-white/60 text-sm font-semibold">
+                    <li><a href="about.html" class="hover:text-white transition">The Philosophy</a></li>
+                    <li><a href="fitness.html" class="hover:text-white transition">Fitness Modules</a></li>
+                    <li><a href="wellness.html" class="hover:text-white transition">Zen Zone & Spa</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Membership Tiers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Utility</h4>
+                <ul class="space-y-4 text-white/60 text-sm font-semibold">
+                    <li><a href="schedule.html" class="hover:text-white transition">Interactive Grid</a></li>
+                    <li><a href="tools.html" class="hover:text-white transition">Diagnostic Tools</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Branch Locator</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Headquarters</h4>
+                <p class="text-white/60 text-sm leading-relaxed font-semibold">
+                    Level 5, Navana Tower,<br>
+                    Gulshan 2 Circle, Dhaka<br><br>
+                    <span class="text-white">link@zenithwellness.bd</span>
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-white/30 text-[10px] font-bold uppercase tracking-[0.3em]">&copy; 2026 ZENITH WELLNESS & FITNESS HUB. ALL RIGHTS RESERVED.</p>
+            <div class="flex gap-6 text-[10px] text-white/30 font-bold uppercase tracking-widest">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Access</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-10 right-10 bg-zenith-deep text-white px-8 py-4 rounded-2xl shadow-2xl border border-zenith-mint transform translate-y-20 opacity-0 transition-all duration-500 z-[200]">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-zenith-mint text-2xl"></i>
+            <div>
+                <p class="font-bold text-sm">TRANSMISSION RECEIVED</p>
+                <p class="text-xs text-white/60">An architect will contact you via phone.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => preloader.style.display = 'none', 700);
+            }, 1000);
+        });
+
+        // 2. Tab Switcher
+        function switchTab(goalId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-zenith-mint', 'text-white', 'active');
+                btn.classList.add('bg-white', 'text-zenith-deep');
+            });
+
+            document.getElementById(goalId).classList.add('active');
+            const activeBtn = document.getElementById('tab-' + goalId);
+            activeBtn.classList.remove('bg-white', 'text-zenith-deep');
+            activeBtn.classList.add('bg-zenith-mint', 'text-white', 'active');
+        }
+
+        // 3. Live Capacity Simulator
+        function simulateCapacity() {
+            ['dhanmondi', 'uttara', 'gulshan'].forEach(id => {
+                const el = document.getElementById('cap-' + id);
+                let val = parseInt(el.innerText);
+                val += (Math.floor(Math.random() * 5) - 2); // Randomly adjust by -2 to +2
+                if(val > 95) val = 95; if(val < 15) val = 15;
+                el.innerText = val + '%';
+            });
+        }
+        setInterval(simulateCapacity, 3000);
+
+        // 4. Form and Toast
+        document.getElementById('home-enroll').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                this.reset();
+            }, 4000);
+        });
+
+        // 5. Mobile Menu
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Analytics | Zenith Wellness Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zenith: {
+                            deep: '#0F172A',
+                            mint: '#10B981',
+                            gold: '#F59E0B',
+                            slate: '#64748B',
+                            soft: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+        .tool-card { display: none; }
+        .tool-card.active { display: block; animation: fadeInUp 0.5s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-btn.active { color: #10B981; border-bottom: 2px solid #10B981; }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="font-sans text-zenith-deep bg-white overflow-x-hidden">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-zenith-deep flex items-center justify-center transition-opacity duration-700">
+        <div class="flex flex-col items-center">
+            <div class="w-12 h-12 border-4 border-zenith-mint border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-white mt-4 font-bold tracking-widest text-[10px] uppercase">Accessing Core Biometrics</p>
+        </div>
+    </div>
+
+    <div class="bg-zenith-deep text-white text-[11px] py-2 px-6 hidden md:flex justify-between items-center uppercase tracking-widest">
+        <div class="flex gap-6">
+            <span><i class="fa-solid fa-microchip text-zenith-mint mr-2"></i> Clinical Grade Algorithms</span>
+            <span><i class="fa-solid fa-user-doctor text-zenith-mint mr-2"></i> Verified by Faculty Nutritionists</span>
+        </div>
+        <div class="flex gap-4">
+            <a href="contact.html" class="hover:text-zenith-mint transition-colors">HELP CENTER</a>
+        </div>
+    </div>
+
+    <nav id="main-nav" class="sticky top-0 z-50 glass-nav border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold text-zenith-deep tracking-tighter flex items-center">
+                <span class="bg-zenith-mint text-white w-8 h-8 rounded-lg flex items-center justify-center mr-2">Z</span>
+                ZENITH<span class="text-zenith-mint">.</span>
+            </a>
+            
+            <ul class="hidden lg:flex gap-8 font-semibold text-sm text-zenith-deep tracking-wide">
+                <li><a href="index.html" class="hover:text-zenith-mint transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-zenith-mint transition-colors">OUR STORY</a></li>
+                <li><a href="fitness.html" class="hover:text-zenith-mint transition-colors">FITNESS</a></li>
+                <li><a href="wellness.html" class="hover:text-zenith-mint transition-colors">WELLNESS</a></li>
+                <li><a href="pricing.html" class="hover:text-zenith-mint transition-colors">PRICING</a></li>
+                <li><a href="schedule.html" class="hover:text-zenith-mint transition-colors">GRID</a></li>
+                <li><a href="tools.html" class="text-zenith-mint border-b-2 border-zenith-mint pb-1">ANALYTICS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-zenith-deep text-white px-6 py-2.5 rounded-full font-bold text-xs hover:bg-zenith-mint transition-all">CONSULT EXPERT</a>
+                <button id="mobile-toggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] flex flex-col p-10 transform translate-x-full transition-transform duration-500">
+        <button id="close-menu" class="self-end text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex flex-col gap-6 mt-10 text-2xl font-bold">
+            <a href="index.html">HOME</a>
+            <a href="about.html">OUR STORY</a>
+            <a href="fitness.html">FITNESS</a>
+            <a href="wellness.html">WELLNESS</a>
+            <a href="pricing.html">PRICING</a>
+            <a href="schedule.html">SCHEDULE</a>
+            <a href="tools.html" class="text-zenith-mint">ANALYTICS</a>
+            <a href="contact.html">CONNECT</a>
+        </div>
+    </div>
+
+    <header class="bg-zenith-soft py-20 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-zenith-mint font-bold uppercase tracking-[0.3em] text-xs mb-4 block">Precision Engineering</span>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 uppercase tracking-tighter text-zenith-deep">Health <span class="italic text-zenith-mint font-light">Analytics.</span></h1>
+            <p class="text-zenith-slate text-lg max-w-2xl mx-auto leading-relaxed">Establish your biometric baseline. Our diagnostic tools use peer-reviewed formulas to calculate your unique metabolic profile.</p>
+        </div>
+    </header>
+
+    <section class="bg-white border-b border-gray-100 sticky top-[73px] z-40">
+        <div class="max-w-7xl mx-auto px-6 overflow-x-auto no-scrollbar">
+            <div class="flex justify-center gap-12 py-6 font-bold text-xs uppercase tracking-widest text-zenith-slate min-w-max">
+                <button onclick="switchTool('bmi')" id="btn-bmi" class="tab-btn active pb-2 transition-all">01. Body Composition (BMI)</button>
+                <button onclick="switchTool('tdee')" id="btn-tdee" class="tab-btn pb-2 transition-all">02. Metabolic Engine (TDEE)</button>
+                <button onclick="switchTool('macros')" id="btn-macros" class="tab-btn pb-2 transition-all">03. Nutrient Matrix (Macros)</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white min-h-[700px]">
+        <div class="max-w-4xl mx-auto px-6">
+            
+            <div id="tool-bmi" class="tool-card active">
+                <div class="bg-zenith-soft rounded-[3rem] p-8 md:p-16 border border-gray-100 shadow-xl">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-black mb-4">Body Mass Index</h2>
+                        <p class="text-zenith-slate text-sm">A standardized calculation of weight-to-height ratio.</p>
+                    </div>
+                    <form id="bmi-form" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Height (CM)</label>
+                                <input type="number" id="bmi-h" required class="w-full bg-white border-0 p-5 rounded-2xl outline-none focus:ring-2 focus:ring-zenith-mint transition text-xl font-bold" placeholder="175">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Weight (KG)</label>
+                                <input type="number" id="bmi-w" required class="w-full bg-white border-0 p-5 rounded-2xl outline-none focus:ring-2 focus:ring-zenith-mint transition text-xl font-bold" placeholder="70">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-zenith-deep text-white py-5 rounded-2xl font-bold text-lg hover:bg-zenith-mint transition-all shadow-lg">RUN DIAGNOSTIC</button>
+                    </form>
+
+                    <div id="bmi-result" class="hidden mt-12 pt-12 border-t border-gray-200 text-center animate-pulse">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-2">Calculated Index</p>
+                        <h3 id="bmi-val" class="text-7xl font-black text-zenith-deep">22.4</h3>
+                        <div id="bmi-status" class="mt-4 inline-block px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest text-white bg-zenith-mint">Optimal Range</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tool-tdee" class="tool-card">
+                <div class="bg-zenith-soft rounded-[3rem] p-8 md:p-16 border border-gray-100 shadow-xl">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-black mb-4">Metabolic Expenditure</h2>
+                        <p class="text-zenith-slate text-sm">Calculates daily calories burned based on your biological load.</p>
+                    </div>
+                    <form id="tdee-form" class="space-y-8">
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Gender</label>
+                                <select id="tdee-gender" class="w-full bg-white border-0 p-4 rounded-xl outline-none text-sm font-bold">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Age</label>
+                                <input type="number" id="tdee-age" required class="w-full bg-white border-0 p-4 rounded-xl outline-none text-sm font-bold" placeholder="25">
+                            </div>
+                            <div class="space-y-2 col-span-2 md:col-span-1">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Activity Level</label>
+                                <select id="tdee-act" class="w-full bg-white border-0 p-4 rounded-xl outline-none text-sm font-bold">
+                                    <option value="1.2">Sedentary</option>
+                                    <option value="1.375">Lightly Active</option>
+                                    <option value="1.55">Moderately Active</option>
+                                    <option value="1.725">Very Active</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Weight (KG)</label>
+                                <input type="number" id="tdee-w" required class="w-full bg-white border-0 p-5 rounded-2xl outline-none text-xl font-bold" placeholder="75">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Height (CM)</label>
+                                <input type="number" id="tdee-h" required class="w-full bg-white border-0 p-5 rounded-2xl outline-none text-xl font-bold" placeholder="180">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-zenith-deep text-white py-5 rounded-2xl font-bold text-lg hover:bg-zenith-mint transition-all shadow-lg">COMPILE METABOLIC DATA</button>
+                    </form>
+
+                    <div id="tdee-result" class="hidden mt-12 pt-12 border-t border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100">
+                                <p class="text-[10px] font-bold text-zenith-slate uppercase mb-2 tracking-widest">Maintenance</p>
+                                <h4 id="res-maint" class="text-3xl font-black">2,400</h4>
+                            </div>
+                            <div class="bg-zenith-mint p-6 rounded-2xl text-white">
+                                <p class="text-[10px] font-bold uppercase mb-2 tracking-widest opacity-80">The Cut (Loss)</p>
+                                <h4 id="res-cut" class="text-3xl font-black">1,900</h4>
+                            </div>
+                            <div class="bg-zenith-deep p-6 rounded-2xl text-white">
+                                <p class="text-[10px] font-bold uppercase mb-2 tracking-widest opacity-80">The Bulk (Gain)</p>
+                                <h4 id="res-bulk" class="text-3xl font-black">2,700</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tool-macros" class="tool-card">
+                <div class="bg-zenith-soft rounded-[3rem] p-8 md:p-16 border border-gray-100 shadow-xl">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-black mb-4">Nutrient Matrix</h2>
+                        <p class="text-zenith-slate text-sm">Convert your target calories into Protein, Fats, and Carbohydrates.</p>
+                    </div>
+                    <form id="macro-form" class="space-y-8">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-zenith-slate">Daily Caloric Target</label>
+                            <input type="number" id="macro-cals" required class="w-full bg-white border-0 p-5 rounded-2xl outline-none text-2xl font-black text-center" placeholder="2000">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button type="button" onclick="splitMacros(40, 30, 30)" class="bg-white border border-gray-200 py-3 rounded-xl font-bold text-xs uppercase hover:border-zenith-mint transition-all">Building Muscle</button>
+                            <button type="button" onclick="splitMacros(30, 40, 30)" class="bg-white border border-gray-200 py-3 rounded-xl font-bold text-xs uppercase hover:border-zenith-mint transition-all">Balanced Health</button>
+                            <button type="button" onclick="splitMacros(40, 20, 40)" class="bg-white border border-gray-200 py-3 rounded-xl font-bold text-xs uppercase hover:border-zenith-mint transition-all">Aggressive Loss</button>
+                        </div>
+                    </form>
+
+                    <div id="macro-result" class="hidden mt-12 space-y-4">
+                        <div class="flex items-center justify-between p-6 bg-white rounded-2xl border border-gray-100">
+                            <span class="font-bold uppercase text-xs tracking-widest">Protein (Muscle Repair)</span>
+                            <span id="out-prot" class="text-xl font-black text-zenith-mint">0g</span>
+                        </div>
+                        <div class="flex items-center justify-between p-6 bg-white rounded-2xl border border-gray-100">
+                            <span class="font-bold uppercase text-xs tracking-widest">Carbohydrates (Energy)</span>
+                            <span id="out-carb" class="text-xl font-black text-zenith-deep">0g</span>
+                        </div>
+                        <div class="flex items-center justify-between p-6 bg-white rounded-2xl border border-gray-100">
+                            <span class="font-bold uppercase text-xs tracking-widest">Fats (Hormonal Health)</span>
+                            <span id="out-fats" class="text-xl font-black text-zenith-gold">0g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 bg-zenith-deep text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-zenith-mint font-bold uppercase tracking-widest text-[10px] mb-4 block">Localized Data</span>
+                <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight uppercase tracking-tighter">The Dhaka <br><span class="text-zenith-mint italic font-light">Biome Diet.</span></h2>
+                <p class="text-white/60 text-lg mb-8 leading-relaxed">International apps often fail in Bangladesh because they don't account for the unique calorie density of local staples. At Zenith, we provide a customized database for common deshi foods.</p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
+                        <p class="text-3xl font-black text-zenith-mint">350+</p>
+                        <p class="text-[10px] font-bold uppercase tracking-widest mt-2">Local Food Items Indexed</p>
+                    </div>
+                    <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
+                        <p class="text-3xl font-black text-zenith-mint">70%</p>
+                        <p class="text-[10px] font-bold uppercase tracking-widest mt-2">Oil Usage Adjustment</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800" class="rounded-[3rem] shadow-2xl grayscale opacity-50 border-8 border-white/5">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-zenith-deep/90 backdrop-blur-md p-8 rounded-3xl border border-white/10 text-center max-w-xs shadow-2xl">
+                        <i class="fa-solid fa-bowl-rice text-3xl text-zenith-mint mb-4"></i>
+                        <h4 class="font-bold mb-2">Rice Logic</h4>
+                        <p class="text-xs text-white/50 leading-relaxed">We show you how to manage white rice consumption while hitting your fiber goals using local alternatives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tighter">EXPORT YOUR <span class="text-zenith-mint italic">BIO-DATA.</span></h2>
+            <p class="text-zenith-slate mb-12">Calculators are just the start. Submit your results and our Master Architects will email you a free, professional 3-day activation protocol tailored to your metrics.</p>
+            
+            <form id="tools-export" class="bg-zenith-soft p-12 rounded-[3.5rem] shadow-xl text-left border border-gray-100 relative">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-3">Callsign (Full Name)</label>
+                        <input type="text" required class="w-full bg-white border-0 p-4 rounded-xl outline-none focus:ring-2 focus:ring-zenith-mint transition">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-zenith-slate mb-3">Target Inbox (Email)</label>
+                        <input type="email" required class="w-full bg-white border-0 p-4 rounded-xl outline-none focus:ring-2 focus:ring-zenith-mint transition">
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 mb-8">
+                    <input type="checkbox" required class="mt-1 w-5 h-5 accent-zenith-mint">
+                    <p class="text-xs text-zenith-slate leading-relaxed italic">I authorize Zenith Hub to use the metrics I've calculated on this page to generate my activation plan.</p>
+                </div>
+                <button type="submit" class="w-full bg-zenith-mint text-white py-5 rounded-2xl font-bold text-lg hover:bg-zenith-deep shadow-lg transition-all">REQUEST BIO-DATA REVIEW</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-zenith-deep text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="text-2xl font-extrabold tracking-tighter mb-6 block uppercase">ZENITH<span class="text-zenith-mint">.</span></a>
+                <p class="text-white/50 text-sm leading-relaxed">The only data-driven holistic wellness ecosystem in Bangladesh.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Programs</h4>
+                <ul class="space-y-4 text-white/60 text-sm font-semibold">
+                    <li><a href="fitness.html" class="hover:text-white transition">Strength Labs</a></li>
+                    <li><a href="fitness.html" class="hover:text-white transition">HIIT Modules</a></li>
+                    <li><a href="wellness.html" class="hover:text-white transition">Zen Zone</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Diagnostics</h4>
+                <ul class="space-y-4 text-white/60 text-sm font-semibold">
+                    <li><a href="tools.html" class="text-white">Calculators</a></li>
+                    <li><a href="schedule.html" class="hover:text-white transition">Interactive Timetable</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm mb-6 uppercase tracking-widest text-zenith-mint">Connection</h4>
+                <p class="text-white/60 text-sm leading-relaxed font-semibold">
+                    Gulshan • Dhanmondi • Uttara<br><br>
+                    <span class="text-white">link@zenithwellness.bd</span>
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-white/30 text-[10px] font-bold uppercase tracking-[0.3em]">&copy; 2026 ZENITH WELLNESS HUB BD.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-10 right-10 bg-zenith-deep text-white px-8 py-4 rounded-2xl shadow-2xl border border-zenith-mint transform translate-y-20 opacity-0 transition-all duration-500 z-[200]">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-envelope-circle-check text-zenith-mint text-2xl"></i>
+            <div>
+                <p class="font-bold text-sm">TRANSMISSION SECURED</p>
+                <p class="text-xs text-white/60">Data transmitted for faculty review.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => document.getElementById('preloader').style.display = 'none', 700);
+            }, 800);
+        });
+
+        // 2. Mobile Menu
+        document.getElementById('mobile-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.remove('translate-x-full');
+        });
+        document.getElementById('close-menu').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('translate-x-full');
+        });
+
+        // 3. Tool Switcher
+        function switchTool(toolId) {
+            document.querySelectorAll('.tool-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('tool-' + toolId).classList.add('active');
+            document.getElementById('btn-' + toolId).classList.add('active');
+        }
+
+        // 4. BMI Calculator
+        document.getElementById('bmi-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const h = parseFloat(document.getElementById('bmi-h').value) / 100;
+            const w = parseFloat(document.getElementById('bmi-w').value);
+            
+            if (h > 0 && w > 0) {
+                const bmi = (w / (h * h)).toFixed(1);
+                const display = document.getElementById('bmi-result');
+                const valEl = document.getElementById('bmi-val');
+                const statusEl = document.getElementById('bmi-status');
+
+                valEl.innerText = bmi;
+                display.classList.remove('hidden');
+
+                if (bmi < 18.5) { statusEl.innerText = "Underweight Range"; statusEl.className = "mt-4 inline-block px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest text-white bg-blue-500"; }
+                else if (bmi < 24.9) { statusEl.innerText = "Optimal Range"; statusEl.className = "mt-4 inline-block px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest text-white bg-zenith-mint"; }
+                else { statusEl.innerText = "High-Risk Range"; statusEl.className = "mt-4 inline-block px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest text-white bg-red-500"; }
+            }
+        });
+
+        // 5. TDEE Calculator
+        document.getElementById('tdee-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const g = document.getElementById('tdee-gender').value;
+            const a = parseInt(document.getElementById('tdee-age').value);
+            const w = parseFloat(document.getElementById('tdee-w').value);
+            const h = parseFloat(document.getElementById('tdee-h').value);
+            const act = parseFloat(document.getElementById('tdee-act').value);
+
+            // Mifflin-St Jeor Equation
+            let bmr = (10 * w) + (6.25 * h) - (5 * a);
+            bmr = (g === 'male') ? bmr + 5 : bmr - 161;
+            
+            const tdee = Math.round(bmr * act);
+            
+            document.getElementById('res-maint').innerText = tdee.toLocaleString();
+            document.getElementById('res-cut').innerText = (tdee - 500).toLocaleString();
+            document.getElementById('res-bulk').innerText = (tdee + 300).toLocaleString();
+            
+            document.getElementById('tdee-result').classList.remove('hidden');
+        });
+
+        // 6. Macro Calculator
+        function splitMacros(p_p, c_p, f_p) {
+            const cals = parseInt(document.getElementById('macro-cals').value);
+            if (!cals) return alert("Please enter calorie target first.");
+
+            const p_g = Math.round((cals * (p_p/100)) / 4);
+            const c_g = Math.round((cals * (c_p/100)) / 4);
+            const f_g = Math.round((cals * (f_p/100)) / 9);
+
+            document.getElementById('out-prot').innerText = p_g + "g";
+            document.getElementById('out-carb').innerText = c_g + "g";
+            document.getElementById('out-fats').innerText = f_g + "g";
+
+            document.getElementById('macro-result').classList.remove('hidden');
+        }
+
+        // 7. Data Export
+        document.getElementById('tools-export').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                this.reset();
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
